@@ -1,0 +1,45 @@
+name: Run retail analysis pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Download and profile source data
+        run: python python/01_download_and_inspect.py
+
+      - name: Clean and audit source data
+        run: python python/02_clean_data.py
+
+      - name: Generate exploratory analysis
+        run: python python/03_exploratory_analysis.py
+
+      - name: Upload analysis outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: retail-analysis-outputs
+          path: |
+            reports/*.csv
+            reports/figures/*.png
+            data/processed/*.csv
+          if-no-files-found: error
+          retention-days: 30
