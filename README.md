@@ -43,16 +43,34 @@ ecommerce-sales-data-analysis/
 5. What is the average order value?
 6. Are there patterns in order status, returns, or cancellations (if those fields exist in the dataset)?
 
+## Quick start
+
+Requires Python 3.10 or later.
+
+```bash
+python -m venv .venv
+# Windows PowerShell:
+.venv\\Scripts\\Activate.ps1
+# macOS/Linux:
+# source .venv/bin/activate
+
+python -m pip install -r requirements.txt
+python python/01_download_and_inspect.py
+python python/02_clean_data.py
+python python/03_exploratory_analysis.py
+```
+
+The scripts download the source workbook, profile it, create a cleaned sales-line CSV, export an exclusion audit, and generate first-pass KPI and chart outputs. Generated data and reports are kept locally and are not committed to GitHub.
+
 ## Workflow
 
-1. Select and document a suitable public dataset.
-2. Review the raw data and define the data dictionary.
-3. Clean and validate the data; document every transformation.
-4. Load the cleaned data into MySQL.
-5. Write SQL queries to answer the business questions.
-6. Use Python for exploratory analysis and cross-checking.
-7. Build a Power BI dashboard and document its key findings.
-8. Add screenshots, methodology, and reproducible instructions.
+1. Download and profile the public UCI dataset.
+2. Inspect source fields and data quality in Excel.
+3. Clean and validate sales lines using the documented Python rules.
+4. Load the processed CSV into MySQL and run the SQL analysis.
+5. Cross-check KPIs and trends with Python.
+6. Build the Power BI dashboard from the validated data.
+7. Add screenshots, methodology, and findings after execution.
 
 ## Project status
 
