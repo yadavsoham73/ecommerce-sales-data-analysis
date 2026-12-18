@@ -13,7 +13,8 @@ CREATE TABLE IF NOT EXISTS online_retail (
     invoice_date DATETIME,
     unit_price   DECIMAL(10, 2),
     customer_id  VARCHAR(20),
-    country      VARCHAR(100)
+    country      VARCHAR(100),
+    line_total   DECIMAL(12, 2)
 );
 
 -- After the cleaning stage, import the processed CSV into this table.
