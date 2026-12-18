@@ -74,7 +74,7 @@ def main() -> None:
     excluded = df.loc[df["exclusion_reason"] != ""].copy()
     included = df.loc[df["exclusion_reason"] == ""].copy()
 
-    included["line_revenue_gbp"] = (included["quantity"] * included["unit_price"]).round(2)
+    included["line_total"] = (included["quantity"] * included["unit_price"]).round(2)
     included["invoice_year"] = included["invoice_date"].dt.year
     included["invoice_month"] = included["invoice_date"].dt.month
     included["invoice_year_month"] = included["invoice_date"].dt.to_period("M").astype(str)
