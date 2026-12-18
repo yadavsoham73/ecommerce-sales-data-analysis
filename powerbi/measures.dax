@@ -1,0 +1,42 @@
+-- Power BI DAX measures
+-- Table name assumed: online_retail
+-- Import data/processed/online_retail_clean.csv and name the table online_retail.
+
+Total Revenue GBP =
+SUM ( online_retail[line_total] )
+
+Total Units Sold =
+SUM ( online_retail[quantity] )
+
+Invoice Count =
+DISTINCTCOUNT ( online_retail[invoice_no] )
+
+Average Invoice Value GBP =
+DIVIDE ( [Total Revenue GBP], [Invoice Count] )
+
+Product Count =
+DISTINCTCOUNT ( online_retail[stock_code] )
+
+Identified Customers =
+CALCULATE (
+    DISTINCTCOUNT ( online_retail[customer_id] ),
+    FILTER (
+        online_retail,
+        NOT ISBLANK ( online_retail[customer_id] )
+    )
+)
+
+Revenue per Identified Customer GBP =
+DIVIDE (
+    CALCULATE (
+        [Total Revenue GBP],
+        FILTER (
+            online_retail,
+            NOT ISBLANK ( online_retail[customer_id] )
+        )
+    ),
+    [Identified Customers]
+)
+
+-- Create this calculated column for a month axis:
+Sales Month = FORMAT ( online_retail[invoice_date], "YYYY-MM" )
